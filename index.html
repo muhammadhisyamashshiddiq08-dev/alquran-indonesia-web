@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al-Qur'an Indonesia — Murottal, Jadwal Sholat & Kiblat, Gratis</title>
+<meta name="description" content="Aplikasi Al-Qur'an Indonesia: 114 surah, terjemahan, murottal per ayat dengan 11 qari, audio offline, jadwal sholat, kiblat, dan dzikir. Gratis tanpa iklan.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>📖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Caveat:wght@600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F8F5;--ink:#123C35;--mut:#5b6b64;--pr:#176B52;--gold:#E6D6A8;--line:#123C35;--card:#EDF2EC}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Inter',system-ui,sans-serif}
+a{color:inherit}.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.mono{font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.serif{font-family:'Instrument Serif',serif;font-weight:400;line-height:1}
+.note{font:600 24px 'Caveat',cursive;color:var(--pr);transform:rotate(-3deg);display:inline-block}
+.ar{font-family:'Amiri',serif;direction:rtl}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1.5px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:54px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--pr);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:14px}
+nav div a{margin-left:18px;text-decoration:none}nav div a:hover{color:var(--pr)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:14px 24px;border-radius:99px;text-decoration:none;font-weight:500;border:0;cursor:pointer;font-family:inherit;font-size:15px}
+.btn:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.btn:hover{background:var(--pr)}.btn:hover:before{background:#fff}
+.hero{padding:56px 0 40px;display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero h1{font-size:clamp(46px,8vw,84px);margin:14px 0 18px}.hero p{color:var(--mut);max-width:460px;margin-bottom:24px}
+.meta{margin-top:18px;color:var(--mut)}
+.phone{width:210px;aspect-ratio:9/19;border:7px solid var(--ink);border-radius:32px;background:#0D493B;overflow:hidden;box-shadow:6px 6px 0 var(--ink);font-size:11px;color:#fff;position:relative;flex:none}
+.phone:before{content:"";position:absolute;top:7px;left:50%;width:44px;height:10px;margin-left:-22px;border-radius:9px;background:#000;z-index:2}
+.scr{padding:30px 12px 12px;height:100%;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,#0D493B,#176B52 60%,#123C35)}
+.scr b{font-size:13px}.scr small{opacity:.7;font-size:10px}.chip{background:#ffffff1c;border-radius:10px;padding:8px 10px}.chip.on{background:var(--gold);color:#123C35}
+.scr .ar{font-size:17px;line-height:1.9;text-align:right}.big{font-size:30px;font-weight:700;text-align:center;margin:6px 0}
+.bar{height:4px;border-radius:4px;background:#ffffff33}.bar i{display:block;height:100%;width:40%;background:var(--gold);border-radius:4px}
+.hero .ph{display:flex;gap:16px;justify-content:center}.hero .ph .phone:nth-child(2){margin-top:44px}
+section{padding:64px 0;border-top:1.5px solid var(--line)}
+h2{font-size:clamp(38px,6vw,60px);margin:10px 0 36px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:34px 0;border-bottom:1px dashed #123C3555}
+.f:nth-child(even) .ph{order:-1}.f .ph{display:flex;justify-content:center}
+.f h3{font-size:34px;margin:6px 0 10px}.f p{color:var(--mut)}
+.tags{list-style:none;padding:0;margin:14px 0 8px;display:grid;gap:4px;color:var(--mut)}.tags li:before{content:"▪ ";color:var(--pr)}
+#baca{background:var(--card)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,textarea{font:inherit;padding:12px 16px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;width:100%}
+.tools input{max-width:340px;border-radius:99px}
+.sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:420px;overflow:auto;padding:2px}
+.sl button{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;padding:10px 12px;background:var(--bg);border:1.5px solid var(--ink);border-radius:12px;cursor:pointer}
+.sl button:hover{background:var(--pr);color:#fff}.sl button:hover b{color:var(--gold)}.sl b{font:500 12px 'JetBrains Mono';color:var(--pr);min-width:26px}.sl span{margin-left:auto}
+#rd{margin-top:22px}.ay{padding:18px 0;border-bottom:1px dashed #123C3555}.ay .ar{font-size:30px;line-height:2.1}
+.ay p{color:var(--mut);margin-top:6px}.ay button{font:inherit;border:1.5px solid var(--ink);background:none;border-radius:99px;padding:2px 12px;cursor:pointer;margin-top:8px}
+.ay.pl{background:#E6D6A888}.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.hd .ar{font-size:40px}
+.dl{background:var(--ink);color:var(--bg);border:0}.dl h2{margin-bottom:24px}
+.st{display:flex;gap:40px;flex-wrap:wrap;margin:26px 0;padding:22px 0;border-block:1px solid #E6D6A855}.st .serif{font-size:44px;display:block}
+.dl .btn{background:var(--gold);color:#123C35}.dl .btn:hover{background:#fff}.dl .btn:before{background:var(--pr)}.dl table{margin-top:26px;border-collapse:collapse;width:100%;max-width:420px}
+.dl td{padding:8px 0;border-bottom:1px solid #ffffff22}.dl td:first-child{opacity:.6}
+.faq details{border-bottom:1.5px solid var(--line);padding:18px 0}.faq summary{cursor:pointer;font-weight:500;font-size:18px;list-style:none;display:flex;gap:14px}
+.faq summary:before{content:attr(data-n);font:500 12px 'JetBrains Mono';color:var(--pr);padding-top:5px}
+.faq p{color:var(--mut);margin:10px 0 0 30px}
+.tk{display:grid;grid-template-columns:1fr 1fr;gap:40px}.qr{background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:18px;max-width:320px;box-shadow:6px 6px 0 var(--ink)}
+.qr img{width:100%;border-radius:8px;display:block}.tk form{display:grid;gap:12px;margin-top:20px}
+footer{border-top:1.5px solid var(--line);padding:34px 0;color:var(--mut);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.hero,.f,.tk{grid-template-columns:1fr}.f:nth-child(even) .ph{order:0}nav div a:nth-child(n+4){display:none}.hero .ph .phone{width:160px}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href="#"><i>ق</i>Al-Qur'an Indonesia</a>
+<div class="mono"><a href="#fitur">Fitur</a><a href="#baca">Baca</a><a href="#unduh">Unduh</a><a href="#traktir">Traktir</a><a href="#faq">FAQ</a></div></div></nav>
+
+<main>
+<div class="w hero">
+ <div>
+  <span class="mono" style="color:var(--pr)">Aplikasi Android · Gratis</span>
+  <h1 class="serif">Al-Qur'an, lengkap di genggaman.</h1>
+  <p>Baca 114 surah dengan terjemahan Indonesia, dengarkan murottal per ayat dari 11 qari, cek jadwal sholat dan arah kiblat. Tanpa iklan, tanpa langganan.</p>
+  <a class="btn" href="#" data-apk>Unduh untuk Android</a>
+  <p class="mono meta">Versi 1.3.3 · Android 8.0+ · Tanpa iklan</p>
+  <span class="note">coba baca langsung di bawah ↓</span>
+ </div>
+ <div class="ph">
+  <div class="phone"><div class="scr"><b>Assalamu'alaikum</b><small>Terakhir dibaca</small>
+   <div class="chip on"><b>Al-Kahf</b><br><small>Ayat 10 · Juz 15</small></div>
+   <div class="chip">Jadwal sholat<br><small>Dzuhur 11:58</small></div><div class="chip">Arah kiblat<br><small>295° barat laut</small></div><div class="chip">Dzikir pagi</div></div></div>
+  <div class="phone"><div class="scr"><b>Al-Fatihah</b><small>Pembukaan · 7 ayat</small>
+   <div class="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div><small>Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.</small>
+   <div class="ar chip on" style="font-size:15px">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div><div class="bar" style="margin-top:auto"><i></i></div><small>Misyari Alafasy ▶</small></div></div>
+ </div>
+</div>
+
+<section id="fitur"><div class="w">
+ <span class="mono" style="color:var(--pr)">Fitur</span>
+ <h2 class="serif">Yang bisa kamu lakukan.</h2>
+ <div id="fl"></div>
+</div></section>
+
+<section id="baca"><div class="w">
+ <span class="mono" style="color:var(--pr)">Coba langsung</span>
+ <h2 class="serif">Baca di browser.</h2>
+ <div class="tools"><input id="q" placeholder="Cari surah… (mis. Yasin, 36)" aria-label="Cari surah"></div>
+ <div class="sl" id="sl">Memuat daftar surah…</div>
+ <div id="rd"></div>
+</div></section>
+
+<section class="dl" id="unduh"><div class="w">
+ <span class="mono" style="color:var(--gold)">Unduh</span>
+ <h2 class="serif">Unduh Al-Qur'an Indonesia.</h2>
+ <span class="note">gratis, tanpa iklan</span>
+ <div class="st"><div><span class="serif">114</span><span class="mono">Surah</span></div><div><span class="serif">11</span><span class="mono">Qari</span></div><div><span class="serif">1.3.3</span><span class="mono">Versi</span></div></div>
+ <a class="btn" href="#" data-apk>Unduh APK</a>
+ <table class="mono"><tr><td>Sistem</td><td>Android 8.0 atau lebih baru</td></tr><tr><td>Bahasa</td><td>Indonesia</td></tr><tr><td>Paket</td><td>com.hisyam.alquranindonesia</td></tr></table>
+</div></section>
+
+<section class="faq" id="faq"><div class="w">
+ <span class="mono" style="color:var(--pr)">FAQ</span>
+ <h2 class="serif">Yang sering ditanyakan.</h2>
+ <details open><summary data-n="01">Apakah aplikasi ini gratis?</summary><p>Ya, gratis. Semua fitur bisa dipakai tanpa bayar dan tanpa langganan.</p></details>
+ <details><summary data-n="02">Apakah ada iklan?</summary><p>Tidak ada. Aplikasi tidak menampilkan iklan.</p></details>
+ <details><summary data-n="03">Bisa dipakai offline?</summary><p>Audio murottal bisa diunduh per surah atau juz dan diputar offline. Teks dan terjemahan membutuhkan koneksi saat pertama dibuka.</p></details>
+ <details><summary data-n="04">Apakah harus punya akun?</summary><p>Tidak. Akun email hanya diperlukan jika kamu ingin backup bookmark dan progres baca ke cloud.</p></details>
+ <details><summary data-n="05">Seberapa akurat jadwal sholat dan tanggal Hijriyah?</summary><p>Jadwal memakai metode Singapore dan mazhab Syafi'i. Kalender Hijriyah berbasis perhitungan sipil, jadi bisa berbeda dari penetapan rukyat. Cocokkan dengan jadwal resmi Kemenag atau masjid setempat.</p></details>
+ <details><summary data-n="06">Android versi berapa yang didukung?</summary><p>Android 8.0 (Oreo) atau lebih baru.</p></details>
+</div></section>
+
+<section id="traktir"><div class="w tk">
+ <div>
+  <span class="mono" style="color:var(--pr)">Dukung pengembang</span>
+  <h2 class="serif">Traktir admin.</h2>
+  <p style="color:var(--mut)">Aplikasi ini gratis dan semua fiturnya terbuka. Kalau terbantu, kamu bisa infaq lewat QRIS. Berapa pun nominalnya sangat berarti.</p>
+  <form id="mf"><label class="mono" for="m">Kirim pesan ke admin</label>
+   <textarea id="m" rows="4" maxlength="1000" placeholder="Saran, laporan bug, atau ucapan…"></textarea>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Kirim lewat Telegram</button><button class="btn" type="button" id="wa">Kirim lewat WhatsApp</button></div>
+   <small style="color:var(--mut)">Pesan tidak disimpan di server. Halaman ini membuka Telegram atau WhatsApp dengan teks yang sudah terisi.</small></form>
+ </div>
+ <div><div class="qr"><img src="assets/donation_qris.jpg" alt="Kode QRIS infaq" loading="lazy"><p class="mono" style="margin-top:12px">Kode QRIS</p>
+  <small style="color:var(--mut)">Pindai dengan aplikasi e-wallet atau m-banking yang mendukung QRIS.</small></div></div>
+</div></section>
+</main>
+
+<footer><div class="w"><span><b>Al-Qur'an Indonesia</b><br>Aplikasi Al-Qur'an digital untuk Android.</span>
+<span class="mono"><a href="https://t.me/syamallstore" target="_blank" rel="noopener">Telegram @syamallstore</a> · <a href="https://wa.me/6288219687504" target="_blank" rel="noopener">WhatsApp 0882-1968-7504</a><br>© <span id="y"></span> · Data: AlQuran Cloud</span></div></footer>
+
+<script>
+// ===== KONFIGURASI: ganti sesuai kebutuhan =====
+const CFG={apk:"https://drive.google.com/drive/folders/10hCR3rBvpN0e0RR3wTNGpIAwqx0ms3cE",telegram:"syamallstore",wa:"6288219687504"};
+// ===============================================
+const $=s=>document.querySelector(s),API="https://api.alquran.cloud/v1";
+document.querySelectorAll("[data-apk]").forEach(a=>{a.href=CFG.apk;a.target="_blank";a.rel="noopener"});
+$("#y").textContent=new Date().getFullYear();
+const P=(t,body)=>`<div class="phone"><div class="scr"><b>${t}</b>${body}</div></div>`;
+const F=[
+["Murottal per ayat","Dengarkan ayat demi ayat dari 11 qari. Ayat yang sedang dibacakan disorot dan layar ikut bergulir, bahkan saat aplikasi di latar belakang.",["11 pilihan qari","Sorot ayat aktif + auto-scroll","Kontrol audio di notifikasi"],"sampai per ayat!",P("Al-Baqarah",'<div class="ar chip on" style="font-size:15px">الٓمٓ</div><div class="ar">ذَٰلِكَ ٱلْكِتَـٰبُ لَا رَيْبَ ۛ فِيهِ</div><div class="bar" style="margin-top:auto"><i></i></div><small>Alafasy · ⏸ ⏭</small>')],
+["Arab + terjemahan","Baca 114 surah lengkap dengan terjemahan Indonesia. Simpan bookmark, dan aplikasi mengingat posisi terakhir kamu membaca.",["Teks Arab Utsmani","Terjemahan Bahasa Indonesia","Bookmark & terakhir dibaca"],"lanjut dari ayat tadi",P("Daftar Surah",'<div class="chip">1 · Al-Fatihah</div><div class="chip">2 · Al-Baqarah</div><div class="chip on">18 · Al-Kahf ★</div><div class="chip">36 · Yasin</div><div class="chip">67 · Al-Mulk</div>')],
+["Audio offline","Unduh murottal per surah atau per juz, lalu putar tanpa kuota di mana saja.",["Unduh per surah / juz","Putar tanpa internet","Kelola unduhan"],"hemat kuota",P("Unduhan",'<div class="chip">Yasin · 12 MB ✓</div><div class="chip">Al-Mulk · 8 MB ✓</div><div class="chip on">Juz 30 · 62%<div class="bar" style="margin-top:6px"><i style="width:62%;background:#176B52"></i></div></div>')],
+["Jadwal sholat & kiblat","Waktu sholat otomatis sesuai lokasi, lengkap dengan kompas arah kiblat.",["Lima waktu + imsak","Metode Singapore, mazhab Syafi'i","Kompas kiblat real-time"],"ikut lokasimu",P("Jadwal Sholat",'<div class="chip">Subuh 04:38</div><div class="chip on">Dzuhur 11:58</div><div class="chip">Ashar 15:12</div><div class="chip">Maghrib 17:55</div><div class="chip">Isya 19:06</div>')],
+["Pengingat sholat","Aktifkan notifikasi adzan dan pengingat waktu sholat. Dijadwalkan 8 hari ke depan.",["Notifikasi tiap waktu sholat","Alarm presisi Android","Aktifkan / matikan per waktu"],"tidak ketinggalan",P("Pengingat",'<div class="chip on">🔔 Dzuhur · 11:58</div><div class="chip">🔔 Ashar · 15:12</div><div class="chip">🔔 Maghrib · 17:55</div><small>Aktif 8 hari ke depan</small>')],
+["Dzikir, Hijriyah & cloud","Dzikir pagi dan petang dengan penghitung, kalender Hijriyah, serta backup bookmark ke cloud lewat login email.",["Dzikir pagi / petang + counter","Kalender Hijriyah","Backup & restore via email"],"semua dalam satu",P("Dzikir Pagi",'<div class="big">23 / 33</div><div class="ar">سُبْحَانَ ٱللَّٰهِ</div><div class="bar"><i style="width:70%"></i></div><div class="chip" style="margin-top:auto">☁ Backup ke cloud</div>')]];
+$("#fl").innerHTML=F.map((f,i)=>`<div class="f"><div><span class="mono" style="color:var(--pr)">0${i+1}</span><h3 class="serif">${f[0]}</h3><p>${f[1]}</p><ul class="tags mono">${f[2].map(t=>`<li>${t}</li>`).join("")}</ul><span class="note">${f[3]}</span></div><div class="ph">${f[4]}</div></div>`).join("");
+
+const NM="Al-Fatihah|Al-Baqarah|Ali 'Imran|An-Nisa'|Al-Ma'idah|Al-An'am|Al-A'raf|Al-Anfal|At-Taubah|Yunus|Hud|Yusuf|Ar-Ra'd|Ibrahim|Al-Hijr|An-Nahl|Al-Isra'|Al-Kahf|Maryam|Taha|Al-Anbiya'|Al-Hajj|Al-Mu'minun|An-Nur|Al-Furqan|Asy-Syu'ara'|An-Naml|Al-Qasas|Al-'Ankabut|Ar-Rum|Luqman|As-Sajdah|Al-Ahzab|Saba'|Fatir|Yasin|As-Saffat|Sad|Az-Zumar|Gafir|Fussilat|Asy-Syura|Az-Zukhruf|Ad-Dukhan|Al-Jasiyah|Al-Ahqaf|Muhammad|Al-Fath|Al-Hujurat|Qaf|Az-Zariyat|At-Tur|An-Najm|Al-Qamar|Ar-Rahman|Al-Waqi'ah|Al-Hadid|Al-Mujadalah|Al-Hasyr|Al-Mumtahanah|As-Saff|Al-Jumu'ah|Al-Munafiqun|At-Tagabun|At-Talaq|At-Tahrim|Al-Mulk|Al-Qalam|Al-Haqqah|Al-Ma'arij|Nuh|Al-Jinn|Al-Muzzammil|Al-Muddassir|Al-Qiyamah|Al-Insan|Al-Mursalat|An-Naba'|An-Nazi'at|'Abasa|At-Takwir|Al-Infitar|Al-Mutaffifin|Al-Insyiqaq|Al-Buruj|At-Tariq|Al-A'la|Al-Gasyiyah|Al-Fajr|Al-Balad|Asy-Syams|Al-Lail|Ad-Duha|Asy-Syarh|At-Tin|Al-'Alaq|Al-Qadr|Al-Bayyinah|Az-Zalzalah|Al-'Adiyat|Al-Qari'ah|At-Takasur|Al-'Asr|Al-Humazah|Al-Fil|Quraisy|Al-Ma'un|Al-Kausar|Al-Kafirun|An-Nasr|Al-Lahab|Al-Ikhlas|Al-Falaq|An-Nas".split("|");
+let S=[];
+fetch(API+"/surah").then(r=>r.json()).then(j=>{S=j.data.map(s=>({...s,englishName:NM[s.number-1]}));draw("")}).catch(()=>$("#sl").textContent="Gagal memuat. Periksa koneksi internet.");
+function draw(q){q=q.toLowerCase();$("#sl").innerHTML=S.filter(s=>!q||s.englishName.toLowerCase().includes(q)||String(s.number)===q||s.englishName.toLowerCase().replace(/[^a-z]/g,"").includes(q.replace(/[^a-z]/g,""))).map(s=>`<button data-n="${s.number}"><b>${s.number}</b>${s.englishName}<span class="ar">${s.name.replace("سورة","").trim()}</span></button>`).join("")||"Surah tidak ditemukan."}
+$("#q").oninput=e=>draw(e.target.value.trim());
+$("#sl").onclick=e=>{const b=e.target.closest("button");if(b)open(b.dataset.n)};
+let au=null;
+async function open(n){const rd=$("#rd");rd.innerHTML="Memuat surah…";
+ try{const j=await(await fetch(`${API}/surah/${n}/editions/quran-uthmani,id.indonesian`)).json(),[a,t]=j.data;
+ rd.innerHTML=`<div class="hd"><h3 class="serif" style="font-size:40px">${a.number}. ${NM[a.number-1]}</h3><span class="ar">${a.name}</span></div><p class="mono" style="color:var(--mut)">${a.revelationType} · ${a.numberOfAyahs} ayat</p>`+a.ayahs.map((y,i)=>`<div class="ay" id="a${y.number}"><div class="ar">${y.text}</div><p>${y.numberInSurah}. ${t.ayahs[i].text}</p><button data-p="${y.number}">▶ Putar</button></div>`).join("");
+ rd.scrollIntoView({behavior:"smooth"})}catch(e){rd.textContent="Gagal memuat surah."}}
+$("#rd").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;if(au)au.pause();document.querySelectorAll(".pl").forEach(x=>x.classList.remove("pl"));
+ const el=$("#a"+b.dataset.p);el.classList.add("pl");au=new Audio(`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${b.dataset.p}.mp3`);au.play().catch(()=>{});au.onended=()=>el.classList.remove("pl")};
+
+const msg=()=>{const m=$("#m").value.trim();return m?"Halo admin! 👋\n"+m+"\n\n(dikirim dari website Al-Qur'an Indonesia)":""};
+$("#mf").onsubmit=e=>{e.preventDefault();const t=msg();if(t)window.open(`https://t.me/${CFG.telegram}?text=${encodeURIComponent(t)}`,"_blank")};
+$("#wa").onclick=()=>{const t=msg();window.open(`https://wa.me/${CFG.wa}${t?"?text="+encodeURIComponent(t):""}`,"_blank")};
+</script>
+</body>
+</html>
