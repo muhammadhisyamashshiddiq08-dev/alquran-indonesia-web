@@ -23,7 +23,7 @@ nav .w{display:flex;align-items:center;justify-content:space-between;height:54px
 .logo i{width:26px;height:26px;border-radius:8px;background:var(--pr);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:14px}
 nav div a{margin-left:18px;text-decoration:none}nav div a:hover{color:var(--pr)}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:14px 24px;border-radius:99px;text-decoration:none;font-weight:500;border:0;cursor:pointer;font-family:inherit;font-size:15px}
-.btn:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.btn:hover{background:var(--pr)}.btn:hover:before{background:#fff}
+.btn:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}.btn:hover{background:var(--pr)}.btn:hover:before{background:#fff}a.btn:hover{color:#fff}
 .hero{padding:56px 0 40px;display:grid;gap:36px;grid-template-columns:1.1fr .9fr;align-items:center}
 .hero h1{font-size:clamp(46px,8vw,84px);margin:14px 0 18px}.hero p{color:var(--mut);max-width:460px;margin-bottom:24px}
 .meta{margin-top:18px;color:var(--mut)}
@@ -128,10 +128,10 @@ footer{border-top:1.5px solid var(--line);padding:34px 0;color:var(--mut);font-s
   <p style="color:var(--mut)">Aplikasi ini gratis dan semua fiturnya terbuka. Kalau terbantu, kamu bisa infaq lewat QRIS. Berapa pun nominalnya sangat berarti.</p>
   <form id="mf"><label class="mono" for="m">Kirim pesan ke admin</label>
    <textarea id="m" rows="4" maxlength="1000" placeholder="Saran, laporan bug, atau ucapan…"></textarea>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Kirim lewat Telegram</button><button class="btn" type="button" id="wa">Kirim lewat WhatsApp</button></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="tg" href="https://t.me/syamallstore" target="_blank" rel="noopener">Kirim lewat Telegram</a><a class="btn" id="wa" href="https://wa.me/6288219687504" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></div>
    <small style="color:var(--mut)">Pesan tidak disimpan di server. Halaman ini membuka Telegram atau WhatsApp dengan teks yang sudah terisi.</small></form>
  </div>
- <div><div class="qr"><img src="assets/donation_qris.jpg" alt="Kode QRIS infaq" loading="lazy"><p class="mono" style="margin-top:12px">Kode QRIS</p>
+ <div><div class="qr"><img src="assets/qris.jpg" alt="Kode QRIS infaq" loading="lazy"><p class="mono" style="margin-top:12px">Kode QRIS</p>
   <small style="color:var(--mut)">Pindai dengan aplikasi e-wallet atau m-banking yang mendukung QRIS.</small></div></div>
 </div></section>
 </main>
@@ -170,9 +170,9 @@ async function open(n){const rd=$("#rd");rd.innerHTML="Memuat surah…";
 $("#rd").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;if(au)au.pause();document.querySelectorAll(".pl").forEach(x=>x.classList.remove("pl"));
  const el=$("#a"+b.dataset.p);el.classList.add("pl");au=new Audio(`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${b.dataset.p}.mp3`);au.play().catch(()=>{});au.onended=()=>el.classList.remove("pl")};
 
-const msg=()=>{const m=$("#m").value.trim();return m?"Halo admin! 👋\n"+m+"\n\n(dikirim dari website Al-Qur'an Indonesia)":""};
-$("#mf").onsubmit=e=>{e.preventDefault();const t=msg();if(t)window.open(`https://t.me/${CFG.telegram}?text=${encodeURIComponent(t)}`,"_blank")};
-$("#wa").onclick=()=>{const t=msg();window.open(`https://wa.me/${CFG.wa}${t?"?text="+encodeURIComponent(t):""}`,"_blank")};
+const upd=()=>{const m=$("#m").value.trim(),t=encodeURIComponent("Halo admin! 👋\n"+(m?m+"\n\n":"Aku mau kirim pesan.\n\n")+"(dikirim dari website Al-Qur'an Indonesia)");
+ $("#tg").href=`https://t.me/${CFG.telegram}?text=${t}`;$("#wa").href=`https://wa.me/${CFG.wa}?text=${t}`};
+$("#m").oninput=upd;$("#mf").onsubmit=e=>e.preventDefault();upd();
 </script>
 </body>
 </html>
